@@ -31,7 +31,7 @@ Statischer Onepager (Ratgeber), Herausgeber SEQUA Lichttechnik GmbH. Kein Build,
 2. Verlinken: aus dem Ratgeber von sequa-licht.de und von lauflicht-treppe.de. Links von beiden Shops geben der neuen Domain das nötige Gewicht.
 3. Inhalte pflegen: Preise, Stufenzahlen und Datum (`dateModified` im JSON-LD, `lastmod` in der Sitemap, „Stand“ im Kopf) bei Änderungen anpassen.
 
-## Umbau am 2.12.2026 (Shop-Umstellung sequa-licht.de auf Shopify)
+## Umbau am 2.12.2026 (Shop-Umstellung sequa-licht.de auf Shopify) – erledigt am 3.12.2026
 
 Bis zur Umstellung verlinkt die Seite nur auf die Startseiten, weil die Shopware-Adressen danach nicht mehr gelten. Nach dem Livegang des neuen Shops:
 
