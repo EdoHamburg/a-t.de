@@ -40,3 +40,8 @@ Bis zur Umstellung verlinkt die Seite nur auf die Startseiten, weil die Shopware
 3. `llms.txt`: Zeile für den Treppenlicht-Planer wieder aufnehmen.
 4. Lauflicht-Treppe.de: Links prüfen (zieht gleichzeitig auf Shopify/Hydrogen um), ggf. auf passende Kollektionen zeigen.
 5. `dateModified` im JSON-LD, `lastmod` in `sitemap.xml` und „Stand“ im Kopf aktualisieren.
+
+## Ergänzung 15.12.2026 (KI- und Suchmaschinen-Optimierung)
+
+- Abschnitt „Im Neubau: vor dem Verputzen planen“ (`#neubau`, in der Checkliste) mit Aufgaben für Elektriker und Treppenbauer, Link auf den SEQUA-Ratgeber „Treppenbeleuchtung im Neubau planen“. Grund: Suchanfragen wie „treppen mit stufenbeleuchtung im neubau“ (Search Console von sequa-licht.de, über 2.500 Impressionen).
+- Neue FAQ-Frage zum Neubau (sichtbar und im JSON-LD), Datum auf Dezember 2026, `llms.txt` ergänzt.
