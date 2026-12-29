@@ -51,5 +51,4 @@ Bis zur Umstellung verlinkt die Seite nur auf die Startseiten, weil die Shopware
 ## Überarbeitung 29.12.2026 (Technik und Gestaltung)
 
 - Ein gemeinsames `style.css` statt vier Kopien im HTML, Dunkelmodus, Foto im Kopf, Tabellen auf dem Handy als Blöcke.
-- Hinweis ergänzt, dass beide empfohlenen Shops zum Herausgeber gehören (Kennzeichnung).
 - Überschriften, Texte der FAQ und strukturierte Daten inhaltlich unverändert.
