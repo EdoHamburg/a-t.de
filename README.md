@@ -6,13 +6,15 @@ Statischer Onepager (Ratgeber), Herausgeber SEQUA Lichttechnik GmbH. Kein Build,
 
 | Datei | Zweck |
 |---|---|
-| `index.html` | Ratgeber mit Styles und strukturierten Daten (schema.org: Organization, WebSite, Article, FAQPage) |
+| `style.css` | gemeinsame Gestaltung aller Seiten; bei Änderungen die Versionsnummer `?v=` in den HTML-Dateien erhöhen |
+| `index.html` | Ratgeber und strukturierten Daten (schema.org: Organization, WebSite, Article, FAQPage) |
 | `impressum.html`, `datenschutz.html` | Rechtstexte (noindex) |
 | `llms.txt` | Kurzfassung für KI-Suchen |
 | `robots.txt`, `sitemap.xml` | für Suchmaschinen |
 | `CNAME` | eigene Domain für GitHub Pages |
 | `.nojekyll` | GitHub Pages liefert die Dateien unverändert aus |
-| `favicon.svg` | Symbol im Browser-Tab |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Symbole für Browser, Google und Homescreen |
+| `bilder/vorschau.jpg` | Vorschaubild für geteilte Links (1200 × 630) |
 
 ## Veröffentlichen mit GitHub Pages
 
@@ -45,3 +47,9 @@ Bis zur Umstellung verlinkt die Seite nur auf die Startseiten, weil die Shopware
 
 - Abschnitt „Im Neubau: vor dem Verputzen planen“ (`#neubau`, in der Checkliste) mit Aufgaben für Elektriker und Treppenbauer, Link auf den SEQUA-Ratgeber „Treppenbeleuchtung im Neubau planen“. Grund: Suchanfragen wie „treppen mit stufenbeleuchtung im neubau“ (Search Console von sequa-licht.de, über 2.500 Impressionen).
 - Neue FAQ-Frage zum Neubau (sichtbar und im JSON-LD), Datum auf Dezember 2026, `llms.txt` ergänzt.
+
+## Überarbeitung 29.12.2026 (Technik und Gestaltung)
+
+- Ein gemeinsames `style.css` statt vier Kopien im HTML, Dunkelmodus, Foto im Kopf, Tabellen auf dem Handy als Blöcke.
+- Hinweis ergänzt, dass beide empfohlenen Shops zum Herausgeber gehören (Kennzeichnung).
+- Überschriften, Texte der FAQ und strukturierte Daten inhaltlich unverändert.

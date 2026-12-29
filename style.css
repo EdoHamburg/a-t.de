@@ -1,0 +1,136 @@
+/* automatische-treppenbeleuchtung.de – Ratgeber, Impressum, Datenschutz, 404
+   Keine externen Schriften, kein JavaScript. Hell/Dunkel über light-dark(). */
+:root{
+  color-scheme:light dark;
+  --grund:light-dark(#fff,#15131c);
+  --flaeche:light-dark(#f4f4f8,#1d1a27);
+  --text:light-dark(#2b2b36,#d9d7e2);
+  --titel:light-dark(#16151d,#f6f5fa);
+  --leise:light-dark(#585866,#a9a6b8);
+  --linie:light-dark(#d9d8e3,#393549);
+  --link:light-dark(#29235c,#c9c3ff);
+  --indigo:#1d1846;
+  --gelb:#fab728;
+  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --rand:clamp(20px,5vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--grund);color:var(--text);font:1.0625rem/1.6 var(--schrift);overflow-wrap:break-word}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{color:var(--titel);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,1.3rem + 3vw,3.5rem);font-weight:700;letter-spacing:-.025em;line-height:1.06}
+h2{font-size:clamp(1.6rem,1.3rem + 1.3vw,2.25rem);font-weight:700;letter-spacing:-.02em;margin-bottom:.6em}
+h3{font-size:1.2rem;font-weight:650;line-height:1.3;margin-bottom:.35em}
+p{margin:0 0 1em;text-wrap:pretty}
+ul{margin:0 0 1em;padding-left:1.15em}
+li{margin-bottom:.35em}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.innen{max-width:1120px;margin-inline:auto;padding-inline:var(--rand)}
+.lesen{max-width:42rem}
+.klein{font-size:.9375rem;color:var(--leise)}
+.sprung{position:absolute;left:-999px;top:8px;z-index:5;background:#fff;color:#16151d;padding:10px 16px}
+.sprung:focus{left:12px}
+
+/* Kopf: Foto mit Überschrift auf der dunklen Wandfläche */
+.kopf{background:#1c1618;color:#eee9e6}
+.kopf nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;padding-block:18px;font-size:.9375rem}
+.kopf nav a{color:#eee9e6;text-decoration:none;padding-block:4px}
+.kopf nav a:hover{text-decoration:underline}
+.kopf nav .marke{font-weight:700;color:#fff;margin-right:auto}
+.held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+.held .text{padding-block:clamp(40px,6vw,88px);padding-right:clamp(24px,4vw,64px);padding-left:max(var(--rand),calc((100vw - 1120px)/2 + var(--rand)));align-self:center}
+.held h1{color:#fff;font-size:clamp(1.9rem,1rem + 1.9vw,2.9rem);overflow-wrap:normal}
+.held p{max-width:30rem;margin:1.2em 0 0;font-size:1.125rem}
+.held img{width:100%;height:100%;min-height:460px;max-height:640px;object-fit:cover;object-position:45% 100%}
+@media (max-width:800px){
+  .held{grid-template-columns:1fr}
+  .held .text{padding:16px var(--rand) 28px}
+  .held img{height:auto;min-height:0;aspect-ratio:4/3}
+  .kopf nav{gap:0 20px}
+  .kopf nav .marke{width:100%}
+}
+
+/* Abschnitte */
+.abschnitt{padding-block:clamp(56px,8vw,104px)}
+.abschnitt--ton{background:var(--flaeche)}
+
+/* Ablauf als Treppe: jeder Schritt liegt eine Stufe höher */
+.stufen{list-style:none;counter-reset:s;margin:48px 0 0;padding:0;display:grid;gap:28px}
+.stufen li{counter-increment:s;margin:0;border-top:4px solid var(--gelb);padding-top:12px}
+.stufen h3::before{content:counter(s) ". "}
+.stufen p{margin:0;font-size:1rem}
+@media (min-width:860px){
+  .stufen{grid-template-columns:repeat(4,1fr);gap:0;align-items:start}
+  .stufen li{padding-right:28px}
+  .stufen .s1{margin-top:102px}.stufen .s2{margin-top:68px}.stufen .s3{margin-top:34px}
+}
+
+/* Systeme: Zeilen statt Karten */
+.system{display:grid;gap:12px 48px;padding-block:32px;border-top:1px solid var(--linie)}
+.system p{margin:0}
+.fuerwider{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;font-size:1rem}
+.fuerwider ul{margin:.3em 0 0}
+.fuerwider b{color:var(--titel);font-weight:650}
+@media (min-width:860px){.system{grid-template-columns:5fr 6fr}}
+@media (max-width:440px){.fuerwider{grid-template-columns:1fr;gap:12px}}
+
+/* Tabellen; auf schmalen Geräten werden Zeilen zu Blöcken */
+table{border-collapse:collapse;width:100%;margin-top:24px;font-size:1rem}
+caption{caption-side:bottom;text-align:left;padding-top:14px;font-size:.9375rem;color:var(--leise)}
+th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--linie)}
+thead th{border-bottom:2px solid var(--titel);color:var(--titel);font-weight:650}
+tbody th{color:var(--titel);font-weight:650}
+.preis{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650;color:var(--titel);font-size:1.2rem}
+@media (max-width:760px){
+  .stapel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stapel{display:flex;flex-direction:column}
+  .stapel caption{order:2}
+  .stapel tbody,.stapel tr,.stapel th,.stapel td,.stapel caption{display:block}
+  .stapel tr{padding-block:16px;border-bottom:1px solid var(--linie)}
+  .stapel th,.stapel td{border:0;padding:2px 0}
+  .stapel td[data-k]{display:grid;grid-template-columns:7.5rem 1fr;gap:12px}
+  .stapel td[data-k]::before{content:attr(data-k);color:var(--leise)}
+}
+
+/* Checkliste und Zweispalter */
+.liste{list-style:none;padding:0;margin:32px 0 0;columns:2;column-gap:56px}
+.liste li{break-inside:avoid;margin:0;padding-block:14px;border-top:1px solid var(--linie)}
+.liste strong{display:block;color:var(--titel);font-weight:650}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:28px}
+.neubau{margin-top:72px}
+.neubau h3:first-child{font-size:1.5rem;letter-spacing:-.01em}
+@media (max-width:760px){.liste{columns:1}.zwei{grid-template-columns:1fr}}
+
+/* Shops */
+.shops{background:var(--indigo);color:#dcd9ee;--link:#fff;--leise:#c0bbda}
+.shops h2,.shops h3{color:#fff}
+.shops :focus-visible{outline-color:#fff}
+.knopf{display:inline-block;background:var(--gelb);color:#16151d;font-weight:650;text-decoration:none;padding:12px 20px;border-radius:4px;margin:8px 16px 0 0}
+.knopf + a{white-space:nowrap;display:inline-block;padding-block:12px}
+.knopf:hover{background:#ffcb5c}
+
+/* Fragen */
+.fragen{max-width:46rem;border-top:1px solid var(--linie);interpolate-size:allow-keywords}
+.fragen details{border-bottom:1px solid var(--linie)}
+.fragen summary{cursor:pointer;padding:16px 0;color:var(--titel);font-weight:650}
+.fragen details p{margin:0;padding:0 0 20px 1.1rem}
+@media (prefers-reduced-motion:no-preference){
+  .fragen details::details-content{height:0;overflow:clip;transition:height .2s ease,content-visibility .2s allow-discrete}
+  .fragen details[open]::details-content{height:auto}
+}
+
+/* Fuß */
+.fuss{background:#1c1618;color:#cfc8c4;font-size:.9375rem;padding-block:28px}
+.fuss .innen{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.fuss a{color:#fff;display:inline-block;padding-block:4px;margin-right:20px}
+
+/* Rechtstexte und Fehlerseite */
+.recht{max-width:46rem;padding-block:48px 80px}
+.recht h1{font-size:clamp(1.8rem,1.4rem + 2vw,2.5rem);margin-bottom:.6em;hyphens:auto}
+.recht h2{font-size:1.2rem;letter-spacing:0;margin:2em 0 .4em}
+
+@media print{.kopf nav,.held picture,.shops,.fuss{display:none}.kopf,.held h1{background:none;color:#000}.fragen details p{display:block}}
