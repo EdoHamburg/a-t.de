@@ -58,16 +58,13 @@ a:hover{text-decoration-thickness:2px}
 .abschnitt{padding-block:clamp(56px,8vw,104px)}
 .abschnitt--ton{background:var(--flaeche)}
 
-/* Ablauf als Treppe: jeder Schritt liegt eine Stufe höher */
-.stufen{list-style:none;counter-reset:s;margin:48px 0 0;padding:0;display:grid;gap:28px}
-.stufen li{counter-increment:s;margin:0;border-top:4px solid var(--gelb);padding-top:12px}
+/* Ablauf in vier Schritten */
+.stufen{list-style:none;counter-reset:s;margin:44px 0 0;padding:0;display:grid;gap:28px 40px}
+.stufen li{counter-increment:s;margin:0;border-top:1px solid var(--linie);padding-top:16px}
 .stufen h3::before{content:counter(s) ". "}
 .stufen p{margin:0;font-size:1rem}
-@media (min-width:860px){
-  .stufen{grid-template-columns:repeat(4,1fr);gap:0;align-items:start}
-  .stufen li{padding-right:28px}
-  .stufen .s1{margin-top:102px}.stufen .s2{margin-top:68px}.stufen .s3{margin-top:34px}
-}
+@media (min-width:600px){.stufen{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.stufen{grid-template-columns:repeat(4,1fr)}}
 
 /* Systeme: Zeilen statt Karten */
 .system{display:grid;gap:12px 48px;padding-block:32px;border-top:1px solid var(--linie)}
