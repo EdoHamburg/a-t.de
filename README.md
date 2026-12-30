@@ -1,6 +1,6 @@
 # automatische-treppenbeleuchtung.de
 
-Statischer Onepager (Ratgeber), Herausgeber SEQUA Lichttechnik GmbH. Kein Build, kein JavaScript, keine Cookies.
+Statischer Onepager (Ratgeber), Herausgeber SEQUA Lichttechnik GmbH. Kein Build. Google Analytics nur mit Einwilligung, ohne Zustimmung keine Cookies und keine Drittanbieter.
 
 ## Dateien
 
@@ -9,6 +9,7 @@ Statischer Onepager (Ratgeber), Herausgeber SEQUA Lichttechnik GmbH. Kein Build,
 | `style.css` | gemeinsame Gestaltung aller Seiten; bei Änderungen die Versionsnummer `?v=` in den HTML-Dateien erhöhen |
 | `index.html` | Ratgeber und strukturierten Daten (schema.org: Organization, WebSite, Article, FAQPage) |
 | `impressum.html`, `datenschutz.html` | Rechtstexte (noindex) |
+| `messung.js` | Einwilligungshinweis und Google Tag (GA4, Mess-ID G-7HMYXT7HYM); lädt Google erst nach „Zustimmen“. Bei Änderungen `?v=` in den HTML-Dateien erhöhen |
 | `llms.txt` | Kurzfassung für KI-Suchen |
 | `robots.txt`, `sitemap.xml` | für Suchmaschinen |
 | `CNAME` | eigene Domain für GitHub Pages |
@@ -52,3 +53,10 @@ Bis zur Umstellung verlinkt die Seite nur auf die Startseiten, weil die Shopware
 
 - Ein gemeinsames `style.css` statt vier Kopien im HTML, Dunkelmodus, Foto im Kopf, Tabellen auf dem Handy als Blöcke.
 - Überschriften, Texte der FAQ und strukturierte Daten inhaltlich unverändert.
+
+## Google Tag 30.12.2026
+
+- GA4-Property „automatische-treppenbeleuchtung.de“ (572069159) im Analytics-Konto „SEQUA Lichttechnik GmbH“, Mess-ID G-7HMYXT7HYM.
+- `messung.js` zeigt den Hinweis mit zwei gleichwertigen Knöpfen. Widerruf über „Cookie-Einstellungen“ in der Fußzeile, die `_ga`-Cookies werden dann gelöscht.
+- Die Content-Security-Policy in allen vier HTML-Dateien erlaubt dafür googletagmanager.com, google-analytics.com und analytics.google.com. Weitere Dienste (z. B. Google Ads) brauchen dort einen Eintrag, einen neuen Text im Hinweis und in der Datenschutzerklärung.
+- `noindex` steht absichtlich auf Impressum, Datenschutz und 404. Die Search-Console-Meldung „Durch noindex-Tag ausgeschlossen“ dazu ist kein Fehler.

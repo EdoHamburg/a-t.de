@@ -1,5 +1,5 @@
 /* automatische-treppenbeleuchtung.de – Ratgeber, Impressum, Datenschutz, 404
-   Keine externen Schriften, kein JavaScript. Hell/Dunkel über light-dark(). */
+   Keine externen Schriften. JavaScript nur in messung.js (Einwilligung, Google Tag). Hell/Dunkel über light-dark(). */
 :root{
   color-scheme:light dark;
   --grund:light-dark(#fff,#15131c);
@@ -125,9 +125,22 @@ tbody th{color:var(--titel);font-weight:650}
 .fuss .innen{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 .fuss a{color:#fff;display:inline-block;padding-block:4px;margin-right:20px}
 
+.fuss-knopf{background:none;border:0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:.18em;padding:4px 0;cursor:pointer}
+.fuss-knopf:hover{text-decoration-thickness:2px}
+
+/* Einwilligung (messung.js): beide Knöpfe bewusst gleich gestaltet */
+.einwilligung{position:fixed;inset:auto 0 0;z-index:10;background:var(--indigo);color:#fff;border-top:3px solid var(--gelb);padding-block:16px;font-size:1rem;--link:#fff}
+.einwilligung:focus{outline:none}
+.einwilligung .innen{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center}
+.einwilligung p{margin:0;flex:1 1 26rem}
+.einwilligung-knoepfe{display:flex;gap:12px}
+.einwilligung .knopf{border:0;font:inherit;font-weight:650;margin:0;min-width:8.5rem;cursor:pointer}
+.einwilligung :focus-visible{outline-color:#fff}
+@media (max-width:600px){.einwilligung-knoepfe{width:100%}.einwilligung .knopf{flex:1;min-width:0}}
+
 /* Rechtstexte und Fehlerseite */
 .recht{max-width:46rem;padding-block:48px 80px}
 .recht h1{font-size:clamp(1.8rem,1.4rem + 2vw,2.5rem);margin-bottom:.6em;hyphens:auto}
 .recht h2{font-size:1.2rem;letter-spacing:0;margin:2em 0 .4em}
 
-@media print{.kopf nav,.held picture,.shops,.fuss{display:none}.kopf,.held h1{background:none;color:#000}.fragen details p{display:block}}
+@media print{.einwilligung,.kopf nav,.held picture,.shops,.fuss{display:none}.kopf,.held h1{background:none;color:#000}.fragen details p{display:block}}
